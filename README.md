@@ -147,12 +147,12 @@ editing them.
 
 ### Releasing
 
-Bump `version` in `Cargo.toml`, commit, and push the commit together with a tag
-`vX.Y.Z` that matches it (`git push origin main vX.Y.Z`). Pushes to `main` don't
-start CI. It runs only for tags, pull requests and manual runs, so a release is
-tested and built once. CI builds all three platforms and publishes a GitHub release with
+Bump `version` in `Cargo.toml`, write `docs/release-notes/vX.Y.Z.md`, commit, push
+`main` and make a tag `vX.Y.Z` that matches. The maintainer's release script then
+tests, builds Windows and Linux, and has GitHub Actions build the macOS app; nothing
+runs on pushes, tags or pull requests. The GitHub release has
 `Underkeeper-windows-x64.exe`, `underkeeper-linux-x64.tar.gz` and
-`Underkeeper-macos-universal.zip`. The release job fails if the tag and
+`Underkeeper-macos-universal.zip`. The script stops if the tag and
 `Cargo.toml` disagree. Without that check, the new build would report the old
 version and keep offering itself as an update. The in-app updater finds these
 exact file names, so keep them as they are.
